@@ -53,3 +53,30 @@ export interface DesaRecapSummary {
 }
 
 export type ViewTab = 'harian' | 'rekap-bulanan' | 'input' | 'transaksi-detail' | 'grafik';
+
+export interface MonevProblemItem {
+  id: string;
+  permasalahan: string;
+  dampak: string;
+}
+
+export interface MonevStrategyItem {
+  id: string;
+  strategi: string;
+  targetOutput: string;
+  pic: string;
+  jadwal: string;
+}
+
+export interface MonevReportData {
+  nomorLaporan: string;
+  tanggalLaporan: string;
+  uraianHasil: string;
+  targetBulananRp: number;
+  problems: MonevProblemItem[];
+  strategies: MonevStrategyItem[];
+  kepalaUptd: string;
+  nipKepala: string;
+  koordinator: string;
+  nipKoordinator: string;
+}

@@ -8,7 +8,8 @@ import {
   CheckCircle2, 
   Award,
   ChevronRight,
-  BarChart2
+  BarChart2,
+  ClipboardCheck
 } from 'lucide-react';
 
 interface MonthlyRecapProps {
@@ -16,13 +17,15 @@ interface MonthlyRecapProps {
   selectedMonth: string;
   setSelectedMonth: (m: string) => void;
   onOpenPrintModal: () => void;
+  onOpenMonevModal: () => void;
 }
 
 export const MonthlyRecap: React.FC<MonthlyRecapProps> = ({
   entries,
   selectedMonth,
   setSelectedMonth,
-  onOpenPrintModal
+  onOpenPrintModal,
+  onOpenMonevModal
 }) => {
   // Monthly Target (Standard Bapenda monthly target benchmark)
   const TARGET_BULANAN_RP = 200000000; // Rp 200 Juta per bulan
@@ -224,6 +227,17 @@ export const MonthlyRecap: React.FC<MonthlyRecapProps> = ({
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-amber-500 hover:bg-amber-400 text-slate-950 transition-colors cursor-pointer font-bold"
             >
               <span>Cetak Rekap Resmi</span>
+            </button>
+
+            <button
+              onClick={() => {
+                setSelectedMonth(activeMonth);
+                onOpenMonevModal();
+              }}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-teal-600 hover:bg-teal-500 text-white transition-colors cursor-pointer whitespace-nowrap"
+            >
+              <ClipboardCheck className="w-4 h-4" />
+              <span>Buat Laporan Monev Bulanan</span>
             </button>
           </div>
 

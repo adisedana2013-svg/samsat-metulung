@@ -15,6 +15,7 @@ import { VehicleDetailTable } from './components/VehicleDetailTable';
 import { TransactionModal } from './components/TransactionModal';
 import { PhotoViewerModal } from './components/PhotoViewerModal';
 import { PrintReportModal } from './components/PrintReportModal';
+import { MonthlyMonevModal } from './components/MonthlyMonevModal';
 import { LoginPage } from './components/LoginPage';
 import { ConfirmModal } from './components/ConfirmModal';
 
@@ -111,6 +112,7 @@ export default function App() {
   const [editingEntry, setEditingEntry] = useState<SamsatDailyEntry | null>(null);
   const [viewingPhotosEntry, setViewingPhotosEntry] = useState<SamsatDailyEntry | null>(null);
   const [isPrintModalOpen, setIsPrintModalOpen] = useState(false);
+  const [isMonevModalOpen, setIsMonevModalOpen] = useState(false);
 
   // Sync entries to localStorage
   useEffect(() => {
@@ -432,6 +434,7 @@ export default function App() {
         onResetData={handleResetData}
         onLoadReportData={handleLoadReportData}
         onOpenPrintModal={() => setIsPrintModalOpen(true)}
+        onOpenMonevModal={() => setIsMonevModalOpen(true)}
         totalEntriesCount={entries.length}
         user={currentUser}
         onLogout={handleLogout}
@@ -440,7 +443,7 @@ export default function App() {
       />
 
       {/* Main Content Area */}
-      <main className={`flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 ${isPrintModalOpen ? 'no-print' : ''}`}>
+      <main className={`flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 ${isPrintModalOpen || isMonevModalOpen ? 'no-print' : ''}`}>
         
         {/* KPI Summary Cards */}
         <SummaryCards 
@@ -474,6 +477,7 @@ export default function App() {
             selectedMonth={selectedMonth}
             setSelectedMonth={setSelectedMonth}
             onOpenPrintModal={() => setIsPrintModalOpen(true)}
+            onOpenMonevModal={() => setIsMonevModalOpen(true)}
           />
         )}
 
@@ -543,6 +547,14 @@ export default function App() {
         onClose={() => setIsPrintModalOpen(false)}
         entries={entries}
         selectedMonth={selectedMonth}
+      />
+
+      <MonthlyMonevModal
+        isOpen={isMonevModalOpen}
+        onClose={() => setIsMonevModalOpen(false)}
+        entries={entries}
+        selectedMonth={selectedMonth}
+        setSelectedMonth={setSelectedMonth}
       />
 
       <ConfirmModal

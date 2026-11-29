@@ -14,7 +14,8 @@ import {
   LogOut,
   Download,
   Upload,
-  UserCheck
+  UserCheck,
+  ClipboardCheck
 } from 'lucide-react';
 
 interface NavbarProps {
@@ -23,6 +24,7 @@ interface NavbarProps {
   onResetData: () => void;
   onLoadReportData: () => void;
   onOpenPrintModal: () => void;
+  onOpenMonevModal: () => void;
   totalEntriesCount: number;
   user: string;
   onLogout: () => void;
@@ -36,6 +38,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onResetData,
   onLoadReportData,
   onOpenPrintModal,
+  onOpenMonevModal,
   totalEntriesCount,
   user,
   onLogout,
@@ -121,6 +124,15 @@ export const Navbar: React.FC<NavbarProps> = ({
             >
               <Printer className="w-4 h-4 text-amber-400" />
               <span>Cetak Laporan</span>
+            </button>
+
+            <button
+              onClick={onOpenMonevModal}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold bg-teal-600 hover:bg-teal-500 text-white border border-teal-500/60 transition-colors shadow-xs cursor-pointer whitespace-nowrap"
+              title="Buat Laporan Monitoring dan Evaluasi Bulanan"
+            >
+              <ClipboardCheck className="w-4 h-4 text-teal-100" />
+              <span>Buat Laporan Bulanan (Monev)</span>
             </button>
 
             <button
