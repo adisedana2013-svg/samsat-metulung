@@ -91,10 +91,13 @@ export const PrintReportModal: React.FC<PrintReportModalProps> = ({
       <!DOCTYPE html>
       <html>
         <head>
+          <base href="${window.location.origin}/" />
           <title>Laporan Realisasi Samsat Metulung Desa</title>
           <style>
             * { box-sizing: border-box; }
             body { font-family: Arial, sans-serif; padding: 20px; color: #000; margin: 0; }
+            .report-kop-wrap { border-bottom: 3px double #0f172a; padding-bottom: 10px; margin-bottom: 14px; text-align: center; }
+            .report-kop-img { width: 100%; max-width: 780px; height: auto; display: block; margin: 0 auto; object-fit: contain; }
             .report-header { text-align: center; margin-bottom: 16px; }
             .report-header h3 { text-align: center; margin: 0 0 4px 0; text-transform: uppercase; text-decoration: underline; font-size: 16px; }
             .report-header p { margin: 2px 0; font-size: 12px; color: #333; }
@@ -202,6 +205,15 @@ export const PrintReportModal: React.FC<PrintReportModalProps> = ({
           className="p-6 sm:p-8 overflow-y-auto bg-white text-slate-900 space-y-5 print:p-0 print:overflow-visible printable-area"
         >
           
+          {/* KOP LAPORAN RESMI */}
+          <div className="report-kop-wrap border-b-4 border-double border-slate-900 pb-3 mb-4">
+            <img
+              src="/assets/aistudio/image_8d1e3cd1.png"
+              alt="Kop Surat Pemerintah Provinsi Bali Badan Pendapatan Daerah UPTD Kabupaten Bangli"
+              className="report-kop-img w-full max-w-3xl mx-auto h-auto object-contain block"
+            />
+          </div>
+
           {/* DOCUMENT TITLE & METADATA */}
           <div className="report-header text-center space-y-1 mb-4">
             <h3 className="text-base sm:text-lg font-black uppercase underline decoration-2 underline-offset-4">

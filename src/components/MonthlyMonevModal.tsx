@@ -613,22 +613,25 @@ export const MonthlyMonevModal: React.FC<MonthlyMonevModalProps> = ({
         <div className="p-6 sm:p-10 overflow-y-auto bg-white text-slate-900 space-y-7 print:p-0 print:overflow-visible printable-area">
           
           {/* KOP / HEADER LAPORAN MONEV */}
-          <div className="border-b-4 border-double border-slate-900 pb-4 text-center space-y-1">
-            <p className="text-xs font-bold tracking-wider uppercase text-slate-700">
-              PEMERINTAH PROVINSI BALI &bull; BADAN PENDAPATAN DAERAH
-            </p>
-            <p className="text-sm font-extrabold uppercase text-slate-900">
-              UPTD PELAYANAN PAJAK DAERAH KABUPATEN BANGLI
-            </p>
-            <h1 className="text-base sm:text-xl font-black uppercase tracking-tight text-slate-950 pt-2">
-              LAPORAN MONITORING DAN EVALUASI
-            </h1>
-            <h2 className="text-sm sm:text-base font-bold uppercase text-slate-800">
-              PELAKSANAAN SAMSAT METULUNG DESA DI KABUPATEN BANGLI
-            </h2>
-            <p className="text-xs font-semibold text-slate-700 pt-1">
-              Periode: Bulan {getMonthName(activeMonth)}
-            </p>
+          <div className="space-y-3">
+            <div className="border-b-4 border-double border-slate-900 pb-3">
+              <img
+                src="/assets/aistudio/image_8d1e3cd1.png"
+                alt="Kop Surat Pemerintah Provinsi Bali Badan Pendapatan Daerah UPTD Kabupaten Bangli"
+                className="w-full max-w-4xl mx-auto h-auto object-contain block"
+              />
+            </div>
+            <div className="text-center space-y-1 pt-1">
+              <h1 className="text-base sm:text-xl font-black uppercase tracking-tight text-slate-950">
+                LAPORAN MONITORING DAN EVALUASI
+              </h1>
+              <h2 className="text-sm sm:text-base font-bold uppercase text-slate-800">
+                PELAKSANAAN SAMSAT METULUNG DESA DI KABUPATEN BANGLI
+              </h2>
+              <p className="text-xs font-semibold text-slate-700 pt-0.5">
+                Periode: Bulan {getMonthName(activeMonth)}
+              </p>
+            </div>
           </div>
 
           {/* Document Metadata */}
